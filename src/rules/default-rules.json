@@ -1,0 +1,61 @@
+﻿[
+  {
+    "name": "frontend",
+    "topicKeywords": ["react", "vue", "svelte", "css", "ui", "前端", "组件"],
+    "descKeywords": ["frontend", "component", "ui", "web", "前端", "组件库", "设计系统"],
+    "topicWeight": 5,
+    "descWeight": 2,
+    "excludeKeywords": ["backend only", "仅后端"],
+    "priority": 30,
+    "subcategories": [
+      { "name": "react", "topicKeywords": ["react", "nextjs"], "descKeywords": ["react", "next.js"], "priority": 30 },
+      { "name": "vue", "topicKeywords": ["vue", "nuxt"], "descKeywords": ["vue", "nuxt"], "priority": 20 },
+      { "name": "svelte", "topicKeywords": ["svelte"], "descKeywords": ["svelte"], "priority": 10 }
+    ]
+  },
+  {
+    "name": "backend",
+    "topicKeywords": ["api", "server", "backend", "node", "后端", "服务端"],
+    "descKeywords": ["backend", "server", "api", "microservice", "后端", "服务端", "接口"],
+    "topicWeight": 5,
+    "descWeight": 2,
+    "excludeKeywords": ["frontend only", "仅前端"],
+    "priority": 30,
+    "subcategories": [
+      { "name": "node", "topicKeywords": ["node", "express", "nestjs"], "descKeywords": ["node", "express", "nestjs"], "priority": 20 },
+      { "name": "python", "topicKeywords": ["python", "fastapi", "django"], "descKeywords": ["python", "fastapi", "django"], "priority": 20 },
+      { "name": "go", "topicKeywords": ["go", "gin"], "descKeywords": ["golang", "gin"], "priority": 15 }
+    ]
+  },
+  {
+    "name": "data",
+    "topicKeywords": ["data", "ml", "ai", "pandas", "etl", "数据", "机器学习"],
+    "descKeywords": ["machine learning", "data", "pipeline", "analytics", "数据", "算法", "分析"],
+    "topicWeight": 5,
+    "descWeight": 2,
+    "excludeKeywords": [],
+    "priority": 20,
+    "subcategories": [
+      { "name": "ml", "topicKeywords": ["ml", "machine-learning", "pytorch", "tensorflow"], "descKeywords": ["machine learning", "模型"], "priority": 20 },
+      { "name": "analytics", "topicKeywords": ["analytics", "bi"], "descKeywords": ["analytics", "分析"], "priority": 15 }
+    ]
+  },
+  {
+    "name": "devops",
+    "topicKeywords": ["docker", "kubernetes", "terraform", "ci", "cd", "运维", "部署"],
+    "descKeywords": ["deployment", "infrastructure", "ci", "cd", "运维", "部署", "基础设施"],
+    "topicWeight": 5,
+    "descWeight": 2,
+    "excludeKeywords": [],
+    "priority": 20
+  },
+  {
+    "name": "devtools",
+    "topicKeywords": ["tooling", "cli", "lint", "formatter", "工具", "工程化"],
+    "descKeywords": ["developer tool", "tooling", "cli", "工程化", "开发工具"],
+    "topicWeight": 5,
+    "descWeight": 2,
+    "excludeKeywords": [],
+    "priority": 25
+  }
+]
