@@ -14,6 +14,9 @@ export function renderMarkdownReport(input: {
   const categorizedCount = input.repos.length - uncategorized.length;
   const coverage = input.repos.length === 0 ? 0 : (categorizedCount / input.repos.length) * 100;
 
+  const sortedCategories = Array.from(byCategory.entries()).sort((a, b) => b[1].length - a[1].length);
+  const sortedCategoriesAlpha = Array.from(byCategory.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+
   const lines: string[] = [];
   lines.push('# GitHub Stars Report');
   lines.push('');
@@ -27,11 +30,11 @@ export function renderMarkdownReport(input: {
   lines.push('## Categories');
   lines.push('| Category | Count |');
   lines.push('| --- | ---: |');
-  for (const [name, repos] of Array.from(byCategory.entries()).sort((a, b) => b[1].length - a[1].length)) {
+  for (const [name, repos] of sortedCategories) {
     lines.push(`| ${name} | ${repos.length} |`);
   }
 
-  for (const [name, repos] of Array.from(byCategory.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [name, repos] of sortedCategoriesAlpha) {
     lines.push('');
     lines.push(`## ${name}`);
     for (const repo of repos) {
