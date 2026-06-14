@@ -48,28 +48,30 @@ export function classifyRepo(
   const minScore = options?.minScore ?? 2;
   const tieBreakPriority = options?.tieBreakPriority ?? rules.map((r) => r.name);
   const desc = normalize(repo.description || '');
+  const normalizedTopics = repo.topics.map(t => normalize(t));
 
   for (const rule of rules) {
     let score = 0;
     const topics: string[] = [];
     const descKeywords: string[] = [];
 
-    for (const t of repo.topics) {
+    for (let i = 0; i < normalizedTopics.length; i++) {
+      const normalizedTopic = normalizedTopics[i];
       for (const kw of rule.topicKeywords) {
-        if (includesKeyword(t, kw)) {
+        if (normalizedTopic.includes(normalize(kw))) {
           score += rule.topicWeight;
           topics.push(kw);
         }
       }
     }
     for (const kw of rule.descKeywords) {
-      if (includesKeyword(desc, kw)) {
+      if (desc.includes(normalize(kw))) {
         score += rule.descWeight;
         descKeywords.push(kw);
       }
     }
     for (const kw of rule.excludeKeywords) {
-      if (includesKeyword(desc, kw)) {
+      if (desc.includes(normalize(kw))) {
         score -= Math.max(rule.descWeight, 1);
       }
     }

@@ -12,11 +12,12 @@ export function buildJsonReport(input: {
   }
   const uncategorized = categories.get('uncategorized') ?? [];
   const categorizedCount = input.repos.length - uncategorized.length;
+  const sortedCategories = Array.from(categories.entries()).sort((a, b) => b[1].length - a[1].length);
   return {
     generatedAt: new Date().toISOString(),
     username: input.username,
     totalStarred: input.repos.length,
-    categories: Array.from(categories.entries()).map(([name, repos]) => ({ name, count: repos.length, repos })),
+    categories: sortedCategories.map(([name, repos]) => ({ name, count: repos.length, repos })),
     uncategorized,
     summary: {
       categorizedCount,
